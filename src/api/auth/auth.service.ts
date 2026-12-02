@@ -91,7 +91,7 @@ export class AuthService {
       });
 
       // Generate token after successful transaction
-      const accessToken = this.jwtService.sign({
+      const token = this.jwtService.sign({
         userId: result.user.id,
         shopId: result.shop.id,
         email: result.user.email,
@@ -101,7 +101,7 @@ export class AuthService {
       success: true,
       message: "Signup successful",
       ...result,
-      accessToken,
+      token,
     };
 
     } catch (error: unknown) {
@@ -149,7 +149,7 @@ export class AuthService {
         success: true,
         message: "Signin successful",
         user: { id: user.id, name: user.name, email: user.email },
-        accessToken: token,
+        token,
       };
     } catch (error: unknown) {
       handleDatabaseError(error);
@@ -189,7 +189,7 @@ export class AuthService {
         success: true,
         message: "Password reset successful",
         user: { id: user.id, name: user.name, email: user.email },
-        accessToken: token,
+        token,
       };
     } catch (error: unknown) {
       handleDatabaseError(error);
