@@ -24,9 +24,9 @@ export class SignupDto {
   @MinLength(6)
   password: string;
 
-  @IsNumber()
+  // @IsNumber()
   // @MinLength(7)
-  mobile: number;
+  mobile: number | string;
 
   @IsString()
   @IsOptional()
