@@ -7,6 +7,7 @@ import {
 import { shops, paymentMethodEnum } from "./shops.schema.js";
 import { branches } from "./branches.schema.js";
 import { products } from "./products.schema.js";
+import { customers } from "./customers.schema.js";
 
 // Enums
 export const saleTypeEnum = pgEnum("sale_type", ["retail", "wholesale"]);
@@ -27,7 +28,8 @@ export const sales = pgTable("sales", {
 
     // Connect this to your customers table when available.
     // Nullable for retail walk-in customers.
-    customerId: uuid("customer_id"),
+    // customerId: uuid("customer_id"),
+    customerId: uuid("customer_id").references(() => customers.id, { onDelete: "set null" }),
 
     saleType: saleTypeEnum("sale_type").notNull(),
 

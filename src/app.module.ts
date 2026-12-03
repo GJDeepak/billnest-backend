@@ -16,6 +16,7 @@ import { ShopsModule } from "./api/shops/shops.module.js";
 import { VendorsModule } from "./api/vendors/vendors.module.js";
 import { StaffModule } from './api/staff/staff.module.js';
 import { SalesModule } from './api/sales/sales.module.js';
+import { CustomersModule } from './api/customers/customers.module.js';
 
 // export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -46,6 +47,7 @@ import { SalesModule } from './api/sales/sales.module.js';
     VendorsModule,
     StaffModule,
     SalesModule,
+    CustomersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

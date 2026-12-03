@@ -77,6 +77,7 @@ export class CreateSaleDto {
   @IsUUID()
   branchId?: string;
 
+  @IsOptional()
   @IsUUID()
   shopId: string;
 
