@@ -27,7 +27,7 @@ export class CustomersController {
   }
 
   // GET ALL CUSTOMERS
-  @Get()
+  @Get("all")
   async getCustomers(
     @Req() req: Request & { user: { userId: string, shopId: string } },
     @Query("search") search?: string,

@@ -23,11 +23,15 @@ export class CustomersService {
   // Validate shop ownership
   private async checkShop(userId: string, shopId: string) {
     const [shop] = await this.db
-      .select({ id: shops.id })
+      .select({ id: shops.id, isDeleted: shops.isDeleted })
       .from(shops)
       .where(and(eq(shops.id, shopId), eq(shops.userId, userId)))
       .limit(1);
 
+    if (shop.isDeleted) {
+      throw new NotFoundException("Shop already deleted!");
+    }
+    
     if (!shop) {
       throw new NotFoundException("Shop not found!");
     }
@@ -57,10 +61,11 @@ export class CustomersService {
   // CREATE CUSTOMER
   async createCustomer(userId: string, shopId: string, dto: CreateCustomerDto) {
     try {
-        await Promise.all([
-           this.checkShop(userId, shopId),
-           this.checkDuplicateMobile(shopId, String(dto.mobile))
-        ]);
+      await Promise.all([
+        this.checkShop(userId, shopId),
+        this.checkDuplicateMobile(shopId, String(dto.mobile))
+      ]);
+      // return { userId, shopId, dto };
 
       const [customer] = await this.db
         .insert(customers)
@@ -151,7 +156,11 @@ export class CustomersService {
   // UPDATE CUSTOMER
   async updateCustomer(userId: string, shopId: string, customerId: string, dto: UpdateCustomerDto) {
     try {
+      const updateData: Record<string, any> = { updatedAt: new Date() };
+
       if (dto.mobile !== undefined) {
+        updateData.mobile = String(dto.mobile).trim();
+        
         await Promise.all([
           this.checkShop(userId, shopId),
           this.checkDuplicateMobile(shopId, String(dto.mobile), customerId),
@@ -170,15 +179,8 @@ export class CustomersService {
         throw new NotFoundException("Customer not found!");
       }
 
-
-      const updateData: Record<string, any> = { updatedAt: new Date() };
-
       if (dto.customerName !== undefined) {
         updateData.customerName = dto.customerName.trim();
-      }
-
-      if (dto.mobile !== undefined) {
-        updateData.mobile = String(dto.mobile).trim();
       }
 
       if (dto.email !== undefined) {
@@ -233,7 +235,7 @@ export class CustomersService {
         .returning({ id: customers.id });
 
       if (!customer) {
-        throw new NotFoundException("Customer not found!");
+        throw new NotFoundException("Customer not found or Already removed!");
       }
 
       return { success: true, message: "Customer deleted successfully" };
