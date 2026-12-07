@@ -3,6 +3,7 @@ import {
   IsEmail,
   IsNotEmpty,
   IsNumber,
+  IsNumberString,
   IsOptional,
   IsString,
   MinLength,
@@ -26,6 +27,7 @@ export class SignupDto {
 
   // @IsNumber()
   // @MinLength(7)
+  @IsNumberString()
   mobile: number | string;
 
   @IsString()
