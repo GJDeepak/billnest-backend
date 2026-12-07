@@ -10,7 +10,7 @@ import { JwtAuthGuard } from "../../utils/guards/jwt-auth.guard.js";
 import { CustomersService } from "./customers.service.js";
 import { CreateCustomerDto, UpdateCustomerDto } from "./dto/customer.dto.js";
 
-@Controller("api/v1/customers")
+@Controller("customers")
 @UseGuards(JwtAuthGuard)
 export class CustomersController {
   constructor(
