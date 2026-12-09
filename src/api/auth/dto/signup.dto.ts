@@ -2,10 +2,10 @@ import {
   IsBoolean,
   IsEmail,
   IsNotEmpty,
-  IsNumber,
   IsNumberString,
   IsOptional,
   IsString,
+  IsIn,
   MinLength,
 } from "class-validator";
 
@@ -19,46 +19,55 @@ export class SignupDto {
   name: string;
 
   @IsEmail()
+  @IsNotEmpty()
   email: string;
 
   @IsString()
   @MinLength(6)
   password: string;
 
-  // @IsNumber()
-  // @MinLength(7)
+  @IsString()
   @IsNumberString()
-  mobile: number | string;
+  mobile: string;
 
-  @IsString()
   @IsOptional()
-  countryCode: string;
+  @IsString()
+  countryCode?: string;
 
-  @IsString()
   @IsOptional()
-  userRole: string;
-  
-  @IsString()
-  @IsOptional()
-  businessType: string;
+  @IsIn(["admin", "user", "vendor"])
+  userRole?: string;
 
-  @IsString()
   @IsOptional()
-  city: string;
-  
-  @IsString()
-  @IsOptional()
-  state: string;
-  
-  @IsString()
-  @IsOptional()
-  country: string;
-  
-  @IsString()
-  @IsOptional()
-  address: string;
+  @IsIn([
+    "bakery",
+    "grocery",
+    "retail",
+    "supermarket",
+    "restaurant",
+    "wholesale",
+    "pharmacy",
+    "other",
+  ])
+  businessType?: string;
 
+  @IsOptional()
+  @IsString()
+  city?: string;
+
+  @IsOptional()
+  @IsString()
+  state?: string;
+
+  @IsOptional()
+  @IsString()
+  country?: string;
+
+  @IsOptional()
+  @IsString()
+  address?: string;
+
+  @IsOptional()
   @IsBoolean()
-  @IsOptional()
-  termsAccepted: boolean;
+  termsAccepted?: boolean;
 }

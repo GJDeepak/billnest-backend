@@ -6,10 +6,7 @@ import {
 
 import { users } from "./users.schema.js";
 
-export const businessTypeEnum = pgEnum("business_type", [
-  "bakery", "grocery", "retail", "super_market",
-  "restaurant", "wholesale", "pharmacy", "other",
-]);
+import { businessTypeEnum } from "../enums.js"
 
 export const billSizeEnum = pgEnum("bill_size", [
   "A4", "A5", "A6",

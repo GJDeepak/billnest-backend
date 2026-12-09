@@ -77,17 +77,17 @@ export class AuthService {
         .returning({ id: shops.id, shopName: shops.shopName });
 
         // branch creation
-        const [branch] = await tx
-        .insert(branches)
-        .values({
-          shopId: shop.id,
-          branchName: `${dto.shopName} - ${dto.city ?? "Main Branch"}`,
-          ...address,
-          isDefault: true,
-        })
-        .returning({ id: branches.id, branchName: branches.branchName, isDefault: branches.isDefault });
+        // const [branch] = await tx
+        // .insert(branches)
+        // .values({
+        //   shopId: shop.id,
+        //   branchName: `${dto.shopName} - ${dto.city ?? "Main Branch"}`,
+        //   ...address,
+        //   isDefault: true,
+        // })
+        // .returning({ id: branches.id, branchName: branches.branchName, isDefault: branches.isDefault });
 
-        return { user, shop, branch };
+        return { user, shop,  };
       });
 
       // Generate token after successful transaction

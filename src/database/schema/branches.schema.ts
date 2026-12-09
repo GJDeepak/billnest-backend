@@ -13,13 +13,13 @@ export const branches = pgTable("branches", {
 
   shopId: uuid("shop_id").notNull().references(() => shops.id, { onDelete: "cascade" }),
 
-  branchName: varchar("branch_name", { length: 150 }).notNull(),
+  branchName: varchar("branch_name", { length: 150 }),
 
-  city: varchar("city", { length: 100 }).notNull(),
+  city: varchar("city", { length: 100 }),
 
-  state: varchar("state", { length: 100 }).notNull(),
+  state: varchar("state", { length: 100 }),
 
-  country: varchar("country", { length: 100 }).notNull(),
+  country: varchar("country", { length: 100 }),
 
   address: text("address"),
 
