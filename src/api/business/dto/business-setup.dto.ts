@@ -1,13 +1,26 @@
-import { IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength } from "class-validator";
+import { IsNotEmpty, IsNumber, IsNumberString, IsOptional, IsString, IsUUID, MaxLength } from "class-validator";
 
 export class BusinessSetupDto {
+
+  @IsOptional()
+  @IsUUID()
+  id?: string | null;
+
+  @IsOptional()
+  @IsUUID()
+  userId?: string | null;
+
   @IsString()
   @IsOptional()
   @MaxLength(150)
-  shopName: string;
+  shopName?: string;
 
   @IsString()
   gstNumber: string;
+
+  @IsString()
+  @IsNumberString()
+  mobile: string;
 
   @IsString()
   billPrefix: string;
@@ -17,19 +30,19 @@ export class BusinessSetupDto {
 
   @IsString()
   @IsOptional()
-  businessType: string;
+  businessType?: string;
 
   @IsString()
   @IsOptional()
-  invoiceType: string;
+  invoiceType?: string;
 
   @IsString()
   @IsOptional()
-  paymentMethod: string;
+  paymentMethod?: string;
 
   @IsString()
   @IsOptional()
-  billSize: string;
+  billSize?: string;
 
   @IsString()
   @IsNotEmpty()
@@ -39,26 +52,32 @@ export class BusinessSetupDto {
   @IsOptional()
   @IsString()
   @MaxLength(100)
-  state: string;
+  state?: string;
 
   @IsOptional()
   @IsString()
   @MaxLength(100)
-  country: string;
+  country?: string;
 
   @IsOptional()
   @IsString()
   @MaxLength(255)
-  adress: string;
+  adress?: string;
 
   @IsOptional()
   @IsString()
   @MaxLength(255)
-  address: string;
+  address?: string;
+  
+  @IsOptional()
+  @IsString()
+  countryCode?: string;
 
+  @IsOptional()
   @IsNumber()
 //   @MinLength(6, { message: "Pincode must be at least 6 characters" })
 //   @MaxLength(6, { message: "Pincode must not exceed 6 characters" })
 //   @Matches(/^\d{6}$/)
-  pincode: number;
+  pincode?: number;
 }
+

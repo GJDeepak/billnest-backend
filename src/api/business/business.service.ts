@@ -20,13 +20,15 @@ export class BusinessService {
   async setupBusiness(userId: string, dto: BusinessSetupDto) {
     try {
       const [existingShop] = await this.db.select().from(shops).where(eq(shops.userId, userId)).limit(1);
-      if (existingShop.businessSetup) throw new ConflictException("Business already steup completed! Check and update your business details");
+      if (existingShop.businessSetup) {
+        return { success: true, data: existingShop, message: "Business setup completed successfully" }
+      };
 
       const updateData = { ...removeEmptyValues(dto), businessSetup: true };
       
       const [updatedShop] = await this.db.update(shops).set(updateData).where(eq(shops.userId, userId)).returning();
       
-      return { success: true, updatedShop, message: "Business setup completed successfully" };
+      return { success: true, data: updatedShop, message: "Business setup completed successfully" };
     } catch (error) {
       handleDatabaseError(error);
     }
