@@ -74,10 +74,12 @@ export class BusinessSetupDto {
   countryCode?: string;
 
   @IsOptional()
-  @IsNumber()
+  createdAt?: Date | string | null | undefined;
+
+  @IsOptional()
 //   @MinLength(6, { message: "Pincode must be at least 6 characters" })
 //   @MaxLength(6, { message: "Pincode must not exceed 6 characters" })
 //   @Matches(/^\d{6}$/)
-  pincode?: number;
+  pincode?: string | number;
 }
 

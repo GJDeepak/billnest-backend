@@ -24,7 +24,11 @@ export class BusinessService {
         return { success: true, data: existingShop, message: "Business setup completed successfully" }
       };
 
-      const updateData = { ...removeEmptyValues(dto), businessSetup: true };
+      const updateData = { ...removeEmptyValues(dto), businessSetup: true, updatedAt: new Date() };
+
+      if (updateData.createdAt) {
+        delete updateData.createdAt;
+      }
       
       const [updatedShop] = await this.db.update(shops).set(updateData).where(eq(shops.userId, userId)).returning();
       
