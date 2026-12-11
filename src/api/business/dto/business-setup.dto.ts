@@ -19,7 +19,6 @@ export class BusinessSetupDto {
   gstNumber: string;
 
   @IsString()
-  @IsNumberString()
   mobile: string;
 
   @IsString()
