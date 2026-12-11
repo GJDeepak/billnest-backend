@@ -1,11 +1,6 @@
 import { pgTable, pgEnum, serial, varchar, boolean, integer, timestamp, uuid } from "drizzle-orm/pg-core";
 
-import { businessTypeEnum } from "../enums.js"
-
-export const userRoleEnum = pgEnum("user_role", [
-  "admin", "user", "vendor",
-  // "staff",
-]);
+import { businessTypeEnum, userRoleEnum } from "../enums.js"
 
 export const users = pgTable("users", {
   // id: serial("id").primaryKey(),
