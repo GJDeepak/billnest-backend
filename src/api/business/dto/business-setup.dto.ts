@@ -1,7 +1,16 @@
-import { IsNotEmpty, IsNumber, IsNumberString, IsOptional, IsString, IsUUID, MaxLength } from "class-validator";
+
+import {
+  IsOptional,
+  IsString,
+  IsUUID,
+  IsNumber,
+  IsBoolean,
+  IsDateString,
+  MaxLength,
+  IsEnum,
+} from "class-validator";
 
 export class BusinessSetupDto {
-
   @IsOptional()
   @IsUUID()
   id?: string | null;
@@ -10,43 +19,45 @@ export class BusinessSetupDto {
   @IsUUID()
   userId?: string | null;
 
-  @IsString()
   @IsOptional()
+  @IsString()
   @MaxLength(150)
   shopName?: string;
 
+  @IsOptional()
   @IsString()
-  gstNumber: string;
+  @MaxLength(25)
+  gstNumber?: string;
 
+  @IsOptional()
   @IsString()
-  mobile: string;
+  mobile?: string;
 
+  @IsOptional()
   @IsString()
-  billPrefix: string;
-  
+  @MaxLength(25)
+  billPrefix?: string;
+
+  @IsOptional()
   @IsNumber()
-  billStartNumber: number;
+  billStartNumber?: number;
 
-  @IsString()
   @IsOptional()
   businessType?: string;
 
-  @IsString()
   @IsOptional()
   invoiceType?: string;
 
-  @IsString()
   @IsOptional()
   paymentMethod?: string;
 
-  @IsString()
   @IsOptional()
   billSize?: string;
 
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
   @MaxLength(100)
-  city: string;
+  city?: string;
 
   @IsOptional()
   @IsString()
@@ -61,24 +72,33 @@ export class BusinessSetupDto {
   @IsOptional()
   @IsString()
   @MaxLength(255)
-  adress?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(255)
   address?: string;
-  
+
   @IsOptional()
   @IsString()
   countryCode?: string;
 
   @IsOptional()
-  createdAt?: Date | string | null | undefined;
+  @IsString()
+  pincode?: string;
 
   @IsOptional()
-//   @MinLength(6, { message: "Pincode must be at least 6 characters" })
-//   @MaxLength(6, { message: "Pincode must not exceed 6 characters" })
-//   @Matches(/^\d{6}$/)
-  pincode?: string | number;
-}
+  @IsBoolean()
+  businessSetup?: boolean;
 
+  @IsOptional()
+  @IsBoolean()
+  isActive?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  isDeleted?: boolean;
+
+  @IsOptional()
+  @IsDateString()
+  createdAt?: string;
+
+  @IsOptional()
+  @IsDateString()
+  updatedAt?: string;
+}
