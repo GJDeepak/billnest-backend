@@ -30,8 +30,9 @@ export class ProductsController {
     // @Query("shopId") shopId: string,
     @Query("search") search?: string,
     @Query("categoryId") categoryId?: string,
+    @Query("active") active?: string,
   ) {
-    return this.productsService.getProducts(req.user.userId, req.user.shopId, search, categoryId);
+    return this.productsService.getProducts(req.user.userId, req.user.shopId, search, categoryId, active);
   }
 
   // Get product by ID

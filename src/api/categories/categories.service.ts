@@ -38,8 +38,10 @@ export class CategoriesService {
         }
     }
 
-    async getAllCategoriesByShopId(userId: string, shopId: string) {
+    async getAllCategoriesByShopId(userId: string, shopId: string, active?: string) {
         try {
+            const activeFilter = (active === "all") ? undefined : (active === "false") ? false : true;
+
             const [[shop], result] = await Promise.all([
                 this.db.select({ id: shops.id }).from(shops).where(and(eq(shops.id, shopId), eq(shops.userId, userId))).limit(1),
 
@@ -53,7 +55,7 @@ export class CategoriesService {
                 })
                 .from(categories)
                 .leftJoin(products, eq(products.categoryId, categories.id))
-                .where(and(eq(categories.shopId, shopId), eq(categories.isDeleted, false)))
+                .where(and(eq(categories.shopId, shopId), eq(categories.isDeleted, false), (activeFilter !== undefined) ? eq(categories.isActive, activeFilter) : undefined))
                 .groupBy(categories.id)
                 .orderBy(asc(categories.name)),
             ]);

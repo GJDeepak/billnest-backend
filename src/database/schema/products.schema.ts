@@ -26,7 +26,7 @@ export const products = pgTable("products", {
 
   shopId: uuid("shop_id").notNull().references(() => shops.id, { onDelete: "cascade" }),
 
-  branchId: uuid("branch_id").references(() => branches.id, { onDelete: "cascade" }),
+  branchId: uuid("branch_id").references(() => branches.id, { onDelete: "set null" }),
 
   categoryId: uuid("category_id").references(() => categories.id, { onDelete: "set null" }),
 
@@ -60,27 +60,26 @@ export const products = pgTable("products", {
   updatedAt: timestamp("updated_at").notNull().defaultNow().notNull(),
 },
 (table) => [
-    // Product code must be unique within a shop.
-    // Case-insensitive and ignores deleted products.
-    uniqueIndex("products_shop_code_name_type_unique")
-      .on(
-        table.shopId,
-        // sql`LOWER(TRIM(${table.name}))`,
-        sql`LOWER(TRIM(${table.productCode}))`,
-        sql`LOWER(TRIM(${table.productType}))`,
-      )
-      .where(
-        sql`${table.productCode} IS NOT NULL
-          AND ${table.productType} IS NOT NULL
-          AND ${table.isDeleted} = false`,
-      ),
+  // Product code must be unique within a shop.
+  // Case-insensitive and ignores deleted products.
+  uniqueIndex("products_shop_code_name_type_unique")
+  .on(
+    table.shopId,
+    sql`LOWER(TRIM(${table.productCode}))`,
+    sql`LOWER(TRIM(${table.productType}::text))`,
+  )
+  .where(
+    sql`${table.productCode} IS NOT NULL
+      AND ${table.productType} IS NOT NULL
+      AND ${table.isDeleted} = false`,
+  ),
 
-    // Shop-based product listing
-    index("products_shop_id_idx").on(table.shopId),
+  // Shop-based product listing
+  index("products_shop_id_idx").on(table.shopId),
 
-    // Category-based product filtering
-    index("products_category_id_idx").on(table.categoryId),
+  // Category-based product filtering
+  index("products_category_id_idx").on(table.categoryId),
 
-    // Product search by name
-    index("products_name_search_idx").on(table.shopId, sql`LOWER(${table.name})`),
-  ],);
+  // Product search by name
+  index("products_name_search_idx").on(table.shopId, sql`LOWER(${table.name})`),
+],);

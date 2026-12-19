@@ -108,7 +108,7 @@ export class ProductsService {
                 // eq(products.isDeleted, false),
                 // sql`LOWER(${products.productCode}) = ${dto.productCode.trim().toLowerCase()}`,
                 sql`LOWER(TRIM(${products.productCode})) = ${dto.productCode.trim().toLowerCase()}`,
-                sql`LOWER(TRIM(${products.productType})) = ${dto.productType.trim().toLowerCase()}`
+                sql`LOWER(TRIM(${products.productType}::text)) = ${dto.productType.trim().toLowerCase()}`
               ),
             )
             .limit(1);
@@ -227,9 +227,11 @@ export class ProductsService {
   // --------------------------------------------------
   // GET ALL PRODUCTS
   // --------------------------------------------------
-  async getProducts(userId: string, shopId: string, search?: string, categoryId?: string) {
+  async getProducts(userId: string, shopId: string, search?: string, categoryId?: string, active?: string) {
     try {
       // await this.checkShop(userId, shopId);
+
+       const activeFilter = (active === "all") ? undefined : (active === "false") ? false : true;
 
       return await this.db
         .select({
@@ -248,6 +250,7 @@ export class ProductsService {
             eq(products.isDeleted, false),
             (search) ? ilike(products.name, `%${search}%`): undefined,
             (categoryId) ? eq(products.categoryId, categoryId): undefined,
+            (activeFilter !== undefined) ? eq(products.isActive, activeFilter): undefined,
           ),
         )
         .orderBy(desc(products.createdAt));

@@ -42,11 +42,11 @@ export class CreateVendorDto {
 
   @IsOptional()
   // @IsNumberString()
-  creditLimit?: string | number;
+  creditLimit?: number | string;
 
   @IsOptional()
   // @IsNumberString()
-  openingBalance?: string | number;
+  openingBalance?: number | string;
 
   @IsOptional()
   @IsString()

@@ -1,7 +1,8 @@
 import {
   Body, Controller, Get, Post, Patch,
   Req, Param, UseGuards, ParseUUIDPipe,
-  Delete
+  Delete,
+  Query
 } from "@nestjs/common";
 import type { Request } from "express";
 
@@ -32,8 +33,8 @@ export class CategoriesController {
     }
 
     @Get("categories/all")
-    getAllCategoriesByShopId( @Req() req: AuthenticatedRequest ){
-        return this.categoryService.getAllCategoriesByShopId(req.user.userId, req.user.shopId)
+    getAllCategoriesByShopId( @Req() req: AuthenticatedRequest, @Query("active") active?: string, ){
+        return this.categoryService.getAllCategoriesByShopId(req.user.userId, req.user.shopId, active)
     }
 
     @Get("category/:id")
