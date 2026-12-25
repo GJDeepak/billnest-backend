@@ -24,8 +24,18 @@ export class CategoriesService {
                 this.db.select().from(categories).where(and(eq(categories.shopId, shopId), ilike(categories.name, dto.name.trim())))
             ])
             // const [shop] = await this.db.select().from(shops).where(eq(shops.userId, userId)).limit(1);
-            if (!shop) throw new NotFoundException("Business or Sho details not found for you!");
-            if (existCategory) throw new ConflictException("Category name already exists! Try a different name.");
+            if (!shop) throw new NotFoundException("Business or Shop details not found for you!");
+            if (existCategory) {
+                if (existCategory.isDeleted) {
+                    // Update the existing category (restore it)
+                    const [updatedCategory] = await this.db.update(categories)
+                        .set({ ...removeEmptyValues(dto), isDeleted: false })
+                        .where(eq(categories.id, existCategory.id))
+                        .returning({ id: categories.id });
+                    return { success: true, category: updatedCategory, message: `${dto.name} category restored successfully!` };
+                }
+                throw new ConflictException("Category name already exists! Try a different name.");
+            }
 
             const insertData = { ...removeEmptyValues(dto), shopId: shop.id }
             // const returningObj = { id: categories.id, name: categories.name, description: categories.description, shopId: categories.shopId }
