@@ -64,7 +64,7 @@ export class CategoriesService {
                     productsCount: count(products.id),
                 })
                 .from(categories)
-                .leftJoin(products, eq(products.categoryId, categories.id))
+                .leftJoin(products, and(eq(products.categoryId, categories.id), eq(products.isDeleted, false),))
                 .where(and(eq(categories.shopId, shopId), eq(categories.isDeleted, false), (activeFilter !== undefined) ? eq(categories.isActive, activeFilter) : undefined))
                 .groupBy(categories.id)
                 .orderBy(asc(categories.name)),
@@ -90,7 +90,7 @@ export class CategoriesService {
                 productsCount: count(products.id),
             })
             .from(categories)
-            .leftJoin(products, eq(products.categoryId, categories.id))
+            .leftJoin(products, and(eq(products.categoryId, categories.id), eq(products.isDeleted, false),))
             .where(eq(categories.id, categoryId))
             .groupBy(categories.id)
             .limit(1);

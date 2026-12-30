@@ -18,6 +18,8 @@ export const paymentStatusEnum = pgEnum("payment_status", ["unpaid", "partial", 
 
 // export const paymentMethodEnum = pgEnum("payment_method", ["cash", "card", "online", "upi"]);
 
+export const customerSegmentEnum = pgEnum("customer_segment", ["regular", "walk_in"]);
+
 // 1. Sales table
 export const sales = pgTable("sales", {
     id: uuid("id").defaultRandom().primaryKey(),
@@ -30,6 +32,8 @@ export const sales = pgTable("sales", {
     // Nullable for retail walk-in customers.
     // customerId: uuid("customer_id"),
     customerId: uuid("customer_id").references(() => customers.id, { onDelete: "set null" }),
+
+    customerSegment: customerSegmentEnum("customer_segment").notNull().default("walk_in"),
 
     saleType: saleTypeEnum("sale_type").notNull(),
 

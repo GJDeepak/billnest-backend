@@ -209,6 +209,7 @@ export class SalesService {
             shopId,
             branchId: dto.branchId ?? null,
             customerId: dto.customerId ?? null,
+            customerSegment: dto.customerId ? "regular": "walk_in",
             saleType: dto.saleType,
             invoiceNumber: dto.invoiceNumber,
             invoiceDate: (dto.invoiceDate) ?? new Date().toISOString().slice(0, 10),
