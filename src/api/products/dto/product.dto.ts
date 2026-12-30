@@ -60,6 +60,10 @@ export class CreateProductDto {
   quantity?: string;
 
   @IsOptional()
+  @IsNumberString()
+  minimumQuantity?: string;
+
+  @IsOptional()
   @IsString()
   unit?: string;
 

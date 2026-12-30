@@ -199,6 +199,7 @@ export class ProductsService {
               productId: product.id,
               branchId: (dto.branchId) ?? null,
               quantity: (dto.quantity) ?? "0",
+              minimumQuantity: (dto.minimumQuantity) ?? "2",
               unit: (dto.unit as any) ?? "pcs",
             })
             .returning();
@@ -242,8 +243,18 @@ export class ProductsService {
           purchasePrice: products.purchasePrice, sellingPrice: products.sellingPrice,
           note: products.note, isActive: products.isActive,
           createdAt: products.createdAt, updatedAt: products.updatedAt,
+          stockStatus: products.stockStatus,
+
+          availableStock: inventory.quantity, unit: inventory.unit,
+          inventoryId: inventory.id, minimumQuantity: inventory.minimumQuantity,
         })
         .from(products)
+        .leftJoin(inventory,
+          and(
+            eq(inventory.productId, products.id), eq(inventory.shopId, shopId),
+            eq(inventory.isDeleted, false), isNull(inventory.branchId),
+          ),
+        )
         .where(
           and(
             eq(products.shopId, shopId),
@@ -267,8 +278,26 @@ export class ProductsService {
       // await this.checkShop(userId, shopId);
 
       const [product] = await this.db
-        .select()
+        .select({
+          id: products.id, shopId: products.shopId,
+          categoryId: products.categoryId, name: products.name,
+          productCode: products.productCode, hsnCode: products.hsnCode,
+          productType: products.productType, gstRate: products.gstRate,
+          purchasePrice: products.purchasePrice, sellingPrice: products.sellingPrice,
+          note: products.note, isActive: products.isActive,
+          createdAt: products.createdAt, updatedAt: products.updatedAt,
+          stockStatus: products.stockStatus,
+
+          availableStock: inventory.quantity, unit: inventory.unit, 
+          inventoryId: inventory.id, minimumQuantity: inventory.minimumQuantity,
+        })
         .from(products)
+        .leftJoin(inventory,
+          and(
+            eq(inventory.productId, products.id), eq(inventory.shopId, shopId),
+            eq(inventory.isDeleted, false), isNull(inventory.branchId),
+          ),
+        )
         .where(
           and(
             eq(products.id, productId),
@@ -291,7 +320,7 @@ export class ProductsService {
         .from(inventory)
         .where(and(eq(inventory.shopId, shopId), eq(inventory.productId, productId), eq(inventory.isDeleted, false)));
 
-      return { success: true, ...product, inventory: productInventory, };
+      return { success: true, data: product };
     } catch (error) {
       handleDatabaseError(error);
     }

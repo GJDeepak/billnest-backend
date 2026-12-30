@@ -24,6 +24,8 @@ export const inventory = pgTable("inventory", {
 
   quantity: numeric("quantity", { precision: 14, scale: 3 }).notNull().default("0"),
   
+  minimumQuantity: numeric("minimum_quantity", { precision: 14, scale: 3 }).notNull().default("0"),
+  
   unit: productUnitsEnum("unit").notNull().default("pcs"),
 
   isDeleted: boolean("is_deleted").notNull().default(false),
